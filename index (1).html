@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRC Couro — Leitor de OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <p class="logo">CRC Couro — Sistema Interno</p>
+    <h1>Leitor de Ordem de Serviço</h1>
+    <p class="subtitle">Gera cupom para entrega ao cliente</p>
+  </header>
+
+  <!-- UPLOAD -->
+  <div class="card" id="uploadCard">
+    <label class="upload-area" id="uploadArea" for="fileInput">
+      <span class="upload-icon">📄</span>
+      <p class="upload-title">Arraste o PDF aqui</p>
+      <p class="upload-sub">Ordem de Serviço exportada do Bling</p>
+      <span class="btn">Selecionar PDF</span>
+    </label>
+    <input type="file" id="fileInput" accept="application/pdf" />
+
+    <div class="status-bar" id="statusBar">
+      <div class="spinner"></div>
+      <span id="statusText">Aguarde...</span>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <!-- CUPOM -->
+  <div class="coupon-section" id="couponSection">
+    <div class="coupon-actions no-print">
+      <button class="btn" onclick="resetApp()">← Nova OS</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir cupom</button>
+    </div>
+    <div class="coupon-card">
+      <div class="coupon-inner" id="couponInner"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
